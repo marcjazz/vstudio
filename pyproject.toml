@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-studio-mcp"
+version = "0.1.0"
+description = "Zero-Python MCP server and Antigravity plugin for reproducible HyperFrames videos with local voice cloning, Whisper sync, and automated QA."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Marco Kuidja" }]
+keywords = ["mcp", "video", "hyperframes", "voice-cloning", "antigravity", "agent-plugin"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Authkestra/video-studio-mcp"
+Repository = "https://github.com/Authkestra/video-studio-mcp"
+Issues = "https://github.com/Authkestra/video-studio-mcp/issues"
+
+[project.optional-dependencies]
+voice = [
+  "edge-tts>=7.0.0",
+  "huggingface-hub>=0.25.0",
+  "numpy>=1.26.0",
+  "onnxruntime>=1.19.0",
+  "soundfile>=0.12.1",
+]
+sync = [
+  "openai-whisper>=20240930",
+]
+youtube = [
+  "google-api-python-client>=2.140.0",
+  "google-auth-httplib2>=0.2.0",
+  "google-auth-oauthlib>=1.2.0",
+]
+
+[project.scripts]
+video-studio-mcp = "video_studio_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+video_studio_mcp = ["presets/*.json"]

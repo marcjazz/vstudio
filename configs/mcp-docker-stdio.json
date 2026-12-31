@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "video-studio-data:/studio",
+        "-e",
+        "STUDIO_HOME=/studio",
+        "ghcr.io/authkestra/video-studio-mcp:latest"
+      ]
+    }
+  }
+}

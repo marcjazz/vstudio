@@ -1,0 +1,13 @@
+{
+  "name": "authkestra-video-studio",
+  "owner": {
+    "name": "Marco Kuidja"
+  },
+  "plugins": [
+    {
+      "name": "video-studio",
+      "source": "./plugin",
+      "description": "Zero-Python HyperFrames video studio with cached narration, local voice cloning, Whisper sync, and automated QA via MCP."
+    }
+  ]
+}

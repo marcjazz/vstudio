@@ -1,0 +1,50 @@
+services:
+  studio-mcp:
+    build:
+      context: .
+      args:
+        # Leave empty for the lighter base image (Edge TTS + FFmpeg + HyperFrames).
+        # Set INSTALL_EXTRAS=voice,sync to include ONNX voice cloning and Whisper.
+        INSTALL_EXTRAS: ${INSTALL_EXTRAS:-}
+    image: ghcr.io/authkestra/video-studio-mcp:${IMAGE_TAG:-latest}
+    container_name: video-studio-mcp
+    restart: unless-stopped
+    command: ["--http", "--host", "0.0.0.0", "--port", "8765"]
+    ports:
+      - "127.0.0.1:${STUDIO_MCP_PORT:-8765}:8765"
+    environment:
+      STUDIO_HOME: /studio
+      STUDIO_MCP_TOKEN: ${STUDIO_MCP_TOKEN:-}
+      STUDIO_MCP_CORS_ORIGIN: ${STUDIO_MCP_CORS_ORIGIN:-}
+    volumes:
+      - ./studio-data:/studio
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/healthz', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Optional local automation orchestrator: start with `docker compose --profile automation up -d`
+  activepieces:
+    profiles: ["automation"]
+    image: ghcr.io/activepieces/activepieces:latest
+    container_name: video-studio-activepieces
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      AP_DB_TYPE: SQLITE3
+      AP_QUEUE_MODE: MEMORY
+      AP_FRONTEND_URL: http://127.0.0.1:8080
+    volumes:
+      - activepieces_data:/root/.activepieces
+
+volumes:
+  activepieces_data:

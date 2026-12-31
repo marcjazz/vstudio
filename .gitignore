@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-*/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+studio-data/
+.secrets/
+*.token.json
+client_secret*.json
+*.log
+.coverage
+.DS_Store

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.authkestra/video-studio-mcp",
+  "title": "Video Studio MCP",
+  "description": "HyperFrames video studio MCP with voice cloning, Whisper sync, and automated QA.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/Authkestra/video-studio-mcp",
+  "repository": {
+    "url": "https://github.com/Authkestra/video-studio-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "video-studio-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STUDIO_HOME",
+          "description": "Directory storing registered voices, custom presets, default projects, jobs, and secrets.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/authkestra/video-studio-mcp:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STUDIO_HOME",
+          "description": "Persistent container path mounted for voices, presets, projects, and job logs.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

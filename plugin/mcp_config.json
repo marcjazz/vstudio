@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Authkestra/video-studio-mcp",
+        "video-studio-mcp"
+      ]
+    }
+  }
+}

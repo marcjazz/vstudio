@@ -1,0 +1,21 @@
+{
+  "name": "video-studio",
+  "displayName": "Video Studio",
+  "version": "0.1.0",
+  "description": "Zero-Python HyperFrames video studio: manage niche presets, onboard voices, synthesize cached narration, sync Whisper cues, run QA checks, and export publish packs via MCP.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Marco Kuidja",
+    "url": "https://github.com/Authkestra"
+  },
+  "homepage": "https://github.com/Authkestra/video-studio-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Authkestra/video-studio-mcp"
+  },
+  "suggestedPrompts": [
+    "Create a new 16:9 editorial video project and draft its script",
+    "Register my voice recording and audition a short line",
+    "Run QA checks and capture review sheets for my current video"
+  ]
+}

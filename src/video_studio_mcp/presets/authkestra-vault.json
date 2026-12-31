@@ -1,0 +1,58 @@
+{
+  "id": "authkestra-vault",
+  "name": "Authkestra Vault (akv)",
+  "category": "developer-security",
+  "archetype": "Explainer / Security Walkthrough (Fireship + Clerk)",
+  "apply_tech_pronunciations": true,
+  "palette": {
+    "bg": "#09090b",
+    "card": "#18181b",
+    "border": "#27272a",
+    "input": "#3f3f46",
+    "fg": "#fafafa",
+    "muted": "#a1a1aa",
+    "accent_text": "#f4845f",
+    "accent_focal": "#e85d2f",
+    "logo_mark": "#ce422b",
+    "cta_fill": "#b7410e",
+    "success": "#34d399",
+    "danger": "#fb7185",
+    "info": "#60a5fa",
+    "warning": "#facc15"
+  },
+  "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "min_px_1080p": 29
+  },
+  "brand": {
+    "wordmark": "Authkestra Vault",
+    "logo_svg_rel": "authkestra/design/logo/mark-on-dark.svg",
+    "logo_crossbar_only_color": "#ce422b",
+    "cta_prefix": "$",
+    "cta_command": "cargo binstall --git https://github.com/Authkestra/vault akv-cli",
+    "site_url": "github.com/Authkestra/vault",
+    "meta_suffix": "OS Keyring · Desktop + CLI (akv)",
+    "default_bgm_volume": 0.13
+  },
+  "safe_area": {
+    "left_px": 160,
+    "width_px": 1600,
+    "top_px": 52,
+    "bottom_px": 980
+  },
+  "banned_defaults": [
+    "Bullet slides, icons-in-circles, 3 vertical cards in a row",
+    "Warm surface tints, glows, drop shadows, glassmorphism, 3D-tilted mockups",
+    "Real credentials or unmasked tokens shown on screen",
+    "Docked persistent corner logo",
+    "Static stretches > 3.0 s without intentional data-hold (final end card only)"
+  ],
+  "claim_guardrails": [
+    "akv scans local repos and agent configs (.env, .mcp.json, claude_desktop_config.json, .claude/settings.json, AWS/SSH keys), moves secrets into the OS keyring (Secret Service, Keychain, Credential Manager), and resolves keyring:// or akv:// references in memory.",
+    "Raw secret values never enter SQLite, logs, error messages, or keyring migration diffs.",
+    "akv-cli is NOT published to crates.io — always direct viewers to GitHub Releases (with SHA256SUMS.txt verification), cargo-binstall, Homebrew, or Scoop.",
+    "Always say 'Rust compiler' instead of 'rustc' in spoken narration."
+  ]
+}

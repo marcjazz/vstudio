@@ -1,0 +1,57 @@
+{
+  "id": "authkestra",
+  "name": "Authkestra",
+  "category": "developer-tools",
+  "archetype": "Explainer / Technical Architecture (Fireship + Clerk)",
+  "apply_tech_pronunciations": true,
+  "palette": {
+    "bg": "#09090b",
+    "card": "#18181b",
+    "border": "#27272a",
+    "input": "#3f3f46",
+    "fg": "#fafafa",
+    "muted": "#a1a1aa",
+    "accent_text": "#f4845f",
+    "accent_focal": "#e85d2f",
+    "logo_mark": "#ce422b",
+    "cta_fill": "#b7410e",
+    "success": "#34d399",
+    "danger": "#fb7185",
+    "info": "#60a5fa",
+    "warning": "#facc15"
+  },
+  "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "min_px_1080p": 29
+  },
+  "brand": {
+    "wordmark": "Authkestra",
+    "logo_svg_rel": "authkestra/design/logo/mark-on-dark.svg",
+    "logo_crossbar_only_color": "#ce422b",
+    "cta_prefix": "$",
+    "cta_command": "cargo install authkestra-cli",
+    "site_url": "authkestra.com",
+    "meta_suffix": "crates.io · MIT / Apache-2.0 · v0.18",
+    "default_bgm_volume": 0.13
+  },
+  "safe_area": {
+    "left_px": 160,
+    "width_px": 1600,
+    "top_px": 52,
+    "bottom_px": 980
+  },
+  "banned_defaults": [
+    "Bullet slides, icons-in-circles, 3 vertical cards in a row",
+    "Warm surface tints, glows, drop shadows, glassmorphism, 3D-tilted mockups",
+    "Docked persistent corner logo",
+    "Static stretches > 3.0 s without intentional data-hold (final end card only)",
+    "Reusing previous launch-film PNG/MP4 screenshots across unrelated explainer topics"
+  ],
+  "claim_guardrails": [
+    "Strictly scope Engine<S, T> typestate claims to session-store (S) and token-manager (T) wiring (create_session(), issue_token(), mismatched Axum FromRef extractors).",
+    "Keep balanced architectural framing: external IdPs remain necessary for polyglot fleets and enterprise SSO; embedded auth covers standalone single-service/modular-monolith apps and the app-side layer behind any OIDC IdP.",
+    "Always say 'Rust compiler' instead of 'rustc' in spoken narration."
+  ]
+}

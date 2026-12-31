@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python sources
+        run: python3 -m py_compile src/video_studio_mcp/*.py tests/*.py
+
+      - name: Validate JSON manifests and presets
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path(".").rglob("*.json"))
+          assert files, "No JSON files found"
+          for f in files:
+              json.loads(f.read_text(encoding="utf-8"))
+              print(f"OK {f}")
+          EOF
+
+      - name: Build wheel and verify bundled presets
+        run: |
+          python3 -m pip install --upgrade pip build
+          python3 -m build --wheel --outdir dist
+          python3 -m venv /tmp/wheel-test
+          /tmp/wheel-test/bin/pip install dist/*.whl
+          /tmp/wheel-test/bin/python - <<'EOF'
+          from video_studio_mcp.config import discover_env
+          from video_studio_mcp.studio import list_presets
+
+          env = discover_env()
+          ids = {p["id"] for p in list_presets(env)}
+          expected = {"authkestra", "authkestra-vault", "editorial-general"}
+          missing = expected - ids
+          assert not missing, f"Missing bundled presets in wheel: {missing}"
+          print("Wheel presets OK:", sorted(ids))
+          EOF
+
+      - name: Run unit tests (when HyperFrames and FFmpeg are present)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          npm install -g hyperframes
+          PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+  docker:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/authkestra/video-studio-mcp
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

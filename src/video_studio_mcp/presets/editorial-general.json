@@ -1,0 +1,56 @@
+{
+  "id": "editorial-general",
+  "name": "Editorial Channel",
+  "category": "general-non-coding",
+  "archetype": "Narrative Explainer / Essay / Book Channel (16:9 or 9:16)",
+  "apply_tech_pronunciations": false,
+  "palette": {
+    "bg": "#0c0c0e",
+    "card": "#18181b",
+    "border": "#27272a",
+    "input": "#3f3f46",
+    "fg": "#fafafa",
+    "muted": "#a1a1aa",
+    "accent_text": "#fbbf24",
+    "accent_focal": "#f59e0b",
+    "logo_mark": "#f59e0b",
+    "cta_fill": "#b45309",
+    "success": "#34d399",
+    "danger": "#fb7185",
+    "info": "#60a5fa",
+    "warning": "#facc15"
+  },
+  "fonts": {
+    "display": "Playfair Display",
+    "body": "Inter",
+    "mono": "Space Mono",
+    "min_px_1080p": 29
+  },
+  "brand": {
+    "wordmark": "Editorial Series",
+    "logo_svg_rel": null,
+    "logo_crossbar_only_color": null,
+    "cta_prefix": "",
+    "cta_command": "Read the full guide linked below",
+    "site_url": "Link in description",
+    "meta_suffix": "Chapter Notes · Sources",
+    "default_bgm_volume": 0.14
+  },
+  "safe_area": {
+    "left_px": 160,
+    "width_px": 1600,
+    "top_px": 56,
+    "bottom_px": 980
+  },
+  "banned_defaults": [
+    "Coding terminals, IDE chrome, or fake developer imagery on non-coding topics",
+    "Bullet slides, icons-in-circles, 3 vertical cards in a row",
+    "Glows, drop shadows, glassmorphism, generic stock buzzword overlays",
+    "Static stretches > 3.0 s without intentional data-hold (final end card only)"
+  ],
+  "claim_guardrails": [
+    "Verify quotes, dates, and book/source attributions before narration.",
+    "Avoid invented statistics and AI cliché phrasing (follow human-writing rules).",
+    "Include clear disclosure and license credits in PUBLISH.md when using third-party music or imagery."
+  ]
+}
