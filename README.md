@@ -15,7 +15,7 @@ Standalone Model Context Protocol (MCP) server and multi-agent plugin for buildi
 ### Option 1: Local via `uvx` (zero manual venv)
 
 ```bash
-uvx --from git+https://github.com/Authkestra/video-studio-mcp video-studio-mcp
+uvx --from git+https://github.com/marcjazz/vstudio video-studio-mcp
 ```
 
 Or install locally for development:
@@ -30,14 +30,14 @@ video-studio-mcp
 Run the MCP server inside a container with a persistent volume for voices and projects:
 
 ```bash
-docker build -t ghcr.io/authkestra/video-studio-mcp:latest .
-docker run -i --rm -v video-studio-data:/studio -e STUDIO_HOME=/studio ghcr.io/authkestra/video-studio-mcp:latest
+docker build -t ghcr.io/marcjazz/vstudio:latest .
+docker run -i --rm -v video-studio-data:/studio -e STUDIO_HOME=/studio ghcr.io/marcjazz/vstudio:latest
 ```
 
 To bake local ONNX voice cloning and Whisper into the image:
 
 ```bash
-docker build --build-arg INSTALL_EXTRAS=voice,sync -t ghcr.io/authkestra/video-studio-mcp:full .
+docker build --build-arg INSTALL_EXTRAS=voice,sync -t ghcr.io/marcjazz/vstudio:full .
 ```
 
 ### Option 3: Docker Compose Streamable HTTP
@@ -93,4 +93,4 @@ For Antigravity plugin installation and Marketplace publishing across Antigravit
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-<!-- mcp-name: io.github.authkestra/video-studio-mcp -->
+<!-- mcp-name: io.github.marcjazz/vstudio -->

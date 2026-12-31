@@ -4,7 +4,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/Authkestra/video-studio-mcp",
+        "git+https://github.com/marcjazz/vstudio",
         "video-studio-mcp"
       ]
     }

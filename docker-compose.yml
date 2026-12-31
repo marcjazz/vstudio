@@ -6,7 +6,7 @@ services:
         # Leave empty for the lighter base image (Edge TTS + FFmpeg + HyperFrames).
         # Set INSTALL_EXTRAS=voice,sync to include ONNX voice cloning and Whisper.
         INSTALL_EXTRAS: ${INSTALL_EXTRAS:-}
-    image: ghcr.io/authkestra/video-studio-mcp:${IMAGE_TAG:-latest}
+    image: ghcr.io/marcjazz/vstudio:${IMAGE_TAG:-latest}
     container_name: video-studio-mcp
     restart: unless-stopped
     command: ["--http", "--host", "0.0.0.0", "--port", "8765"]

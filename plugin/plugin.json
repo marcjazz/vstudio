@@ -6,12 +6,12 @@
   "logo": "assets/logo.svg",
   "author": {
     "name": "Marco Kuidja",
-    "url": "https://github.com/Authkestra"
+    "url": "https://github.com/marcjazz"
   },
-  "homepage": "https://github.com/Authkestra/video-studio-mcp",
+  "homepage": "https://github.com/marcjazz/vstudio",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Authkestra/video-studio-mcp"
+    "url": "https://github.com/marcjazz/vstudio"
   },
   "suggestedPrompts": [
     "Create a new 16:9 editorial video project and draft its script",

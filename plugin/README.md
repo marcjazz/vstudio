@@ -13,7 +13,7 @@ By default, `mcp_config.json` launches the server with `uvx` directly from GitHu
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/Authkestra/video-studio-mcp",
+        "git+https://github.com/marcjazz/vstudio",
         "video-studio-mcp"
       ]
     }

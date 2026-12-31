@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.authkestra/video-studio-mcp",
+  "name": "io.github.marcjazz/vstudio",
   "title": "Video Studio MCP",
   "description": "HyperFrames video studio MCP with voice cloning, Whisper sync, and automated QA.",
   "version": "0.1.0",
-  "websiteUrl": "https://github.com/Authkestra/video-studio-mcp",
+  "websiteUrl": "https://github.com/marcjazz/vstudio",
   "repository": {
-    "url": "https://github.com/Authkestra/video-studio-mcp",
+    "url": "https://github.com/marcjazz/vstudio",
     "source": "github"
   },
   "packages": [
@@ -29,7 +29,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/authkestra/video-studio-mcp:0.1.0",
+      "identifier": "ghcr.io/marcjazz/vstudio:0.1.0",
       "transport": {
         "type": "stdio"
       },

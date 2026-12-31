@@ -14,9 +14,9 @@ keywords = ["mcp", "video", "hyperframes", "voice-cloning", "antigravity", "agen
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Authkestra/video-studio-mcp"
-Repository = "https://github.com/Authkestra/video-studio-mcp"
-Issues = "https://github.com/Authkestra/video-studio-mcp/issues"
+Homepage = "https://github.com/marcjazz/vstudio"
+Repository = "https://github.com/marcjazz/vstudio"
+Issues = "https://github.com/marcjazz/vstudio/issues"
 
 [project.optional-dependencies]
 voice = [

@@ -10,7 +10,7 @@
         "video-studio-data:/studio",
         "-e",
         "STUDIO_HOME=/studio",
-        "ghcr.io/authkestra/video-studio-mcp:latest"
+        "ghcr.io/marcjazz/vstudio:latest"
       ]
     }
   }
