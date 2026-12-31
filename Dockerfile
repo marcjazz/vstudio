@@ -1,6 +1,11 @@
 # syntax=docker/dockerfile:1.7
 FROM python:3.12-slim-bookworm
 
+LABEL org.opencontainers.image.source="https://github.com/marcjazz/vstudio" \
+      org.opencontainers.image.description="Zero-Python HyperFrames video studio MCP server" \
+      org.opencontainers.image.licenses="MIT" \
+      io.modelcontextprotocol.server.name="io.github.marcjazz/vstudio"
+
 ARG INSTALL_EXTRAS=""
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -68,4 +73,4 @@ WORKDIR /studio
 EXPOSE 8765
 USER studio
 
-ENTRYPOINT ["video-studio-mcp"]
+ENTRYPOINT ["vstudio"]

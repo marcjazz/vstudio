@@ -1,7 +1,7 @@
 {
-  "name": "video-studio",
-  "version": "0.1.0",
-  "description": "Zero-Python HyperFrames video studio: manage niche presets, onboard voices, synthesize cached narration, sync Whisper cues, run QA checks, and export publish packs via MCP.",
+  "name": "vstudio",
+  "version": "0.2.0",
+  "description": "Zero-Python HyperFrames video studio (vstudio): manage niche presets, onboard voices, synthesize cached narration, sync Whisper cues, run QA checks, and export publish packs via MCP.",
   "author": {
     "name": "Marco Kuidja",
     "url": "https://github.com/marcjazz"

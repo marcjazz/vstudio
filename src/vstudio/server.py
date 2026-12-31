@@ -1,4 +1,4 @@
-"""Zero-dependency JSON-RPC 2.0 MCP server exposing 15 video studio tools.
+"""Zero-dependency JSON-RPC 2.0 MCP server exposing 15 vstudio tools.
 
 Transports:
 - Default: stdio (only valid JSON-RPC lines on stdout; diagnostics on stderr).
@@ -419,7 +419,7 @@ class StudioMCPServer:
                     "result": {
                         "protocolVersion": proto,
                         "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "video-studio-mcp", "version": __version__},
+                        "serverInfo": {"name": "vstudio", "version": __version__},
                     },
                 }
             if method == "ping":
@@ -468,7 +468,7 @@ class StudioMCPServer:
             try:
                 msg = json.loads(raw)
             except json.JSONDecodeError as exc:
-                sys.stderr.write(f"[video-studio-mcp] invalid JSON: {exc}\n")
+                sys.stderr.write(f"[vstudio] invalid JSON: {exc}\n")
                 sys.stderr.flush()
                 continue
             resp = self.handle_message(msg)
@@ -540,7 +540,7 @@ def make_http_server(
             if path == "/healthz":
                 self._send_json(
                     200,
-                    {"ok": True, "server": "video-studio-mcp", "version": __version__},
+                    {"ok": True, "server": "vstudio", "version": __version__},
                 )
                 return
             if path == "/mcp":
@@ -619,7 +619,7 @@ def make_http_server(
 
         def log_message(self, format: str, *args: Any) -> None:
             if verbose:
-                sys.stderr.write(f"[video-studio-mcp http] {format % args}\n")
+                sys.stderr.write(f"[vstudio http] {format % args}\n")
                 sys.stderr.flush()
 
     return ThreadingHTTPServer((host, port), MCPHTTPHandler)
@@ -634,7 +634,7 @@ def serve_http(
 ) -> None:
     httpd = make_http_server(server, host, port, token=token, cors_origin=cors_origin)
     bound_host, bound_port = httpd.server_address[:2]
-    sys.stderr.write(f"[video-studio-mcp] Streamable HTTP listening on http://{bound_host}:{bound_port}/mcp\n")
+    sys.stderr.write(f"[vstudio] Streamable HTTP listening on http://{bound_host}:{bound_port}/mcp\n")
     sys.stderr.flush()
     try:
         httpd.serve_forever()
@@ -645,7 +645,7 @@ def serve_http(
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="video-studio-mcp server (stdio or Streamable HTTP).")
+    parser = argparse.ArgumentParser(description="vstudio MCP server (stdio or Streamable HTTP).")
     parser.add_argument("--http", action="store_true", help="Serve Streamable HTTP at POST /mcp instead of stdio.")
     parser.add_argument(
         "--host",

@@ -1,4 +1,4 @@
-"""Entrypoint for `python3 -m video_studio_mcp`."""
+"""Entrypoint for `python3 -m vstudio`."""
 
 from .server import main
 

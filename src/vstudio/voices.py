@@ -215,7 +215,7 @@ def register_voice(
             "mastering_af": DEFAULT_MASTER_AF,
         },
         "pronunciation_hints": dict(DEFAULT_PRONUNCIATION_HINTS),
-        "source_note": f"Registered from {src.name} via video-studio-mcp register_voice.",
+        "source_note": f"Registered from {src.name} via vstudio register_voice.",
     }
     profile_path = vdir / "profile.json"
     profile_path.write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")

@@ -1,6 +1,6 @@
-# Video Studio Antigravity Plugin
+# vstudio Antigravity Plugin
 
-Bundles the `studio` MCP server (powered by `video-studio-mcp`) with two skills (`video-studio` and `niche-template`) so creators can run the full HyperFrames pipeline in chat without touching Python scripts, FFmpeg commands, or JSON.
+Bundles the `vstudio` MCP server with two skills (`vstudio` and `niche-template`) so creators can run the full HyperFrames pipeline in chat without touching Python scripts, FFmpeg commands, or JSON.
 
 ## Default install (`uvx`)
 
@@ -9,12 +9,12 @@ By default, `mcp_config.json` launches the server with `uvx` directly from GitHu
 ```json
 {
   "mcpServers": {
-    "studio": {
+    "vstudio": {
       "command": "uvx",
       "args": [
         "--from",
         "git+https://github.com/marcjazz/vstudio",
-        "video-studio-mcp"
+        "vstudio"
       ]
     }
   }
@@ -27,7 +27,7 @@ If you are developing locally or prefer Docker instead of `uvx`, copy one of the
 
 - `../configs/mcp-local-dev.json`: run from an editable install (`pip install -e .`).
 - `../configs/mcp-docker-stdio.json`: run in Docker over stdio with a persistent `/studio` volume.
-- `../configs/mcp-docker-http.json`: connect to a running `video-studio-mcp --http` container at `http://127.0.0.1:8765/mcp`.
+- `../configs/mcp-docker-http.json`: connect to a running `vstudio --http` container at `http://127.0.0.1:8765/mcp`.
 
 To install locally in Antigravity:
 

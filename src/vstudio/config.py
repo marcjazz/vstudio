@@ -97,7 +97,7 @@ class StudioEnv:
 
 def discover_env() -> StudioEnv:
     home = Path.home()
-    studio_home = Path(os.environ.get("STUDIO_HOME", str(home / ".video-studio"))).expanduser().resolve()
+    studio_home = Path(os.environ.get("STUDIO_HOME", str(home / ".vstudio"))).expanduser().resolve()
 
     nvm_hf = sorted((home / ".nvm" / "versions" / "node").glob("*/bin/hyperframes"), reverse=True)
     local_bin = home / ".local" / "bin"
@@ -165,7 +165,7 @@ def check_environment() -> dict:
             "ok": env.voice_python is not None,
             "path": env.voice_python,
             "optional": True,
-            "hint": None if env.voice_python else "Optional for local voice cloning: install video-studio-mcp[voice] and set STUDIO_VOICE_PYTHON.",
+            "hint": None if env.voice_python else "Optional for local voice cloning: install vstudio[voice] and set STUDIO_VOICE_PYTHON.",
         },
         "whisper": {
             "ok": env.whisper_bin is not None,

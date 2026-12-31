@@ -1,4 +1,4 @@
-# video-studio-mcp
+# vstudio
 
 Standalone Model Context Protocol (MCP) server and multi-agent plugin for building HyperFrames videos through plain conversation. It requires zero core Python dependencies and exposes both stdio and Streamable HTTP transports.
 
@@ -6,8 +6,8 @@ Standalone Model Context Protocol (MCP) server and multi-agent plugin for buildi
 
 - 15 MCP tools (`check_environment`, `list_presets`, `create_preset`, `list_voices`, `register_voice`, `create_project`, `save_script`, `build_voiceover`, `audit_voiceover`, `extract_sync`, `run_qa`, `preview_project`, `render_video`, `publish_draft`, `get_job_status`).
 - Single-worker async job queue so heavy CPU jobs (`build_voiceover`, `audit_voiceover`, `extract_sync`, `render_video`) run one at a time and do not exhaust laptop RAM.
-- Clean user-data isolation via `STUDIO_HOME` (defaults to `~/.video-studio`). Registered voices, custom presets, default projects, jobs, and YouTube OAuth secrets never touch the repo.
-- Three built-in presets bundled inside the Python package (`src/video_studio_mcp/presets/`): `authkestra`, `authkestra-vault`, and `editorial-general` (non-coding preset for KDP books, essays, and education channels).
+- Clean user-data isolation via `STUDIO_HOME` (defaults to `~/.vstudio`). Registered voices, custom presets, default projects, jobs, and YouTube OAuth secrets never touch the repo.
+- Three built-in presets bundled inside the Python package (`src/vstudio/presets/`): `authkestra`, `authkestra-vault`, and `editorial-general` (non-coding preset for KDP books, essays, and education channels).
 - Distribution configs for Antigravity (`plugin/`), Official MCP Registry (`server.json`), Claude Code (`.claude-plugin/` + `.mcp.json`), Docker (`Dockerfile` + `docker-compose.yml`), and GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Quick start
@@ -15,14 +15,14 @@ Standalone Model Context Protocol (MCP) server and multi-agent plugin for buildi
 ### Option 1: Local via `uvx` (zero manual venv)
 
 ```bash
-uvx --from git+https://github.com/marcjazz/vstudio video-studio-mcp
+uvx --from git+https://github.com/marcjazz/vstudio vstudio
 ```
 
 Or install locally for development:
 
 ```bash
 pip install -e .
-video-studio-mcp
+vstudio
 ```
 
 ### Option 2: Docker stdio (zero host toolchain)
@@ -31,7 +31,7 @@ Run the MCP server inside a container with a persistent volume for voices and pr
 
 ```bash
 docker build -t ghcr.io/marcjazz/vstudio:latest .
-docker run -i --rm -v video-studio-data:/studio -e STUDIO_HOME=/studio ghcr.io/marcjazz/vstudio:latest
+docker run -i --rm -v vstudio-data:/studio -e STUDIO_HOME=/studio ghcr.io/marcjazz/vstudio:latest
 ```
 
 To bake local ONNX voice cloning and Whisper into the image:
@@ -57,14 +57,14 @@ docker compose --profile automation up -d
 You can also run Streamable HTTP directly from Python without Docker:
 
 ```bash
-video-studio-mcp --http --host 127.0.0.1 --port 8765
+vstudio --http --host 127.0.0.1 --port 8765
 ```
 
 ## Agent client setup
 
 Portable MCP snippets live in [`configs/`](configs/):
 
-- [`configs/mcp-local-dev.json`](configs/mcp-local-dev.json): local editable install (`python3 -m video_studio_mcp`).
+- [`configs/mcp-local-dev.json`](configs/mcp-local-dev.json): local editable install (`python3 -m vstudio`).
 - [`configs/mcp-docker-stdio.json`](configs/mcp-docker-stdio.json): containerized stdio execution.
 - [`configs/mcp-docker-http.json`](configs/mcp-docker-http.json): Streamable HTTP client entry.
 
@@ -74,7 +74,7 @@ For Antigravity plugin installation and Marketplace publishing across Antigravit
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `STUDIO_HOME` | `~/.video-studio` | Voices, custom presets, default projects, jobs, secrets |
+| `STUDIO_HOME` | `~/.vstudio` | Voices, custom presets, default projects, jobs, secrets |
 | `STUDIO_VOICE_PYTHON` | auto-detected | Python interpreter with `onnxruntime`, `numpy`, `soundfile`, `huggingface-hub` |
 | `STUDIO_EDGE_PYTHON` | auto-detected | Python interpreter with `edge-tts` |
 | `STUDIO_FFMPEG_BIN` | `ffmpeg` on `PATH` | FFmpeg binary |

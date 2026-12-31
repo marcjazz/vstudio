@@ -1,4 +1,4 @@
-"""End-to-end JSON-RPC 2.0 stdio test suite for video-studio-mcp."""
+"""End-to-end JSON-RPC 2.0 stdio test suite for vstudio."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from video_studio_mcp.server import StudioMCPServer, make_http_server
+from vstudio.server import StudioMCPServer, make_http_server
 
 
 class MCPStdioClient:
@@ -27,7 +27,7 @@ class MCPStdioClient:
         env["PYTHONPATH"] = str(SRC)
         env["STUDIO_HOME"] = str(studio_home)
         self.proc = subprocess.Popen(
-            [sys.executable, "-m", "video_studio_mcp"],
+            [sys.executable, "-m", "vstudio"],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -88,7 +88,7 @@ class VideoStudioMCPTests(unittest.TestCase):
         # 1. Initialize handshake & ping
         init = self.client.send("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "test"}})
         self.assertEqual(init["result"]["protocolVersion"], "2025-03-26")
-        self.assertEqual(init["result"]["serverInfo"]["name"], "video-studio-mcp")
+        self.assertEqual(init["result"]["serverInfo"]["name"], "vstudio")
         self.client.send("notifications/initialized", notify=True)
         self.assertEqual(self.client.send("ping")["result"], {})
 
@@ -272,7 +272,7 @@ class VideoStudioMCPTests(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 health = json.loads(resp.read().decode("utf-8"))
                 self.assertTrue(health["ok"])
-                self.assertEqual(health["server"], "video-studio-mcp")
+                self.assertEqual(health["server"], "vstudio")
 
             # 2. Missing bearer token -> 401
             with self.assertRaises(urllib.error.HTTPError) as ctx:

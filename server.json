@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.marcjazz/vstudio",
-  "title": "Video Studio MCP",
+  "title": "vstudio",
   "description": "HyperFrames video studio MCP with voice cloning, Whisper sync, and automated QA.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://github.com/marcjazz/vstudio",
   "repository": {
     "url": "https://github.com/marcjazz/vstudio",
@@ -11,25 +11,8 @@
   },
   "packages": [
     {
-      "registryType": "pypi",
-      "identifier": "video-studio-mcp",
-      "version": "0.1.0",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "STUDIO_HOME",
-          "description": "Directory storing registered voices, custom presets, default projects, jobs, and secrets.",
-          "isRequired": false,
-          "isSecret": false
-        }
-      ]
-    },
-    {
       "registryType": "oci",
-      "identifier": "ghcr.io/marcjazz/vstudio:0.1.0",
+      "identifier": "ghcr.io/marcjazz/vstudio:0.2.0",
       "transport": {
         "type": "stdio"
       },

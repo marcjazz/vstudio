@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "studio": {
+    "vstudio": {
       "command": "python3",
-      "args": ["-m", "video_studio_mcp"]
+      "args": ["-m", "vstudio"]
     }
   }
 }

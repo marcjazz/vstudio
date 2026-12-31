@@ -1,5 +1,5 @@
 services:
-  studio-mcp:
+  vstudio:
     build:
       context: .
       args:
@@ -7,7 +7,7 @@ services:
         # Set INSTALL_EXTRAS=voice,sync to include ONNX voice cloning and Whisper.
         INSTALL_EXTRAS: ${INSTALL_EXTRAS:-}
     image: ghcr.io/marcjazz/vstudio:${IMAGE_TAG:-latest}
-    container_name: video-studio-mcp
+    container_name: vstudio
     restart: unless-stopped
     command: ["--http", "--host", "0.0.0.0", "--port", "8765"]
     ports:
@@ -35,7 +35,7 @@ services:
   activepieces:
     profiles: ["automation"]
     image: ghcr.io/activepieces/activepieces:latest
-    container_name: video-studio-activepieces
+    container_name: vstudio-activepieces
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"

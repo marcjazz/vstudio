@@ -5,9 +5,9 @@
   },
   "plugins": [
     {
-      "name": "video-studio",
+      "name": "vstudio",
       "source": "./plugin",
-      "description": "Zero-Python HyperFrames video studio with cached narration, local voice cloning, Whisper sync, and automated QA via MCP."
+      "description": "Zero-Python HyperFrames video studio (vstudio) with cached narration, local voice cloning, Whisper sync, and automated QA via MCP."
     }
   ]
 }

@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "video-studio-mcp"
-version = "0.1.0"
+name = "vstudio"
+version = "0.2.0"
 description = "Zero-Python MCP server and Antigravity plugin for reproducible HyperFrames videos with local voice cloning, Whisper sync, and automated QA."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -36,10 +36,10 @@ youtube = [
 ]
 
 [project.scripts]
-video-studio-mcp = "video_studio_mcp.server:main"
+vstudio = "vstudio.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-video_studio_mcp = ["presets/*.json"]
+vstudio = ["presets/*.json"]

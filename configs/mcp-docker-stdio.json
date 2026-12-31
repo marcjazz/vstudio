@@ -1,13 +1,13 @@
 {
   "mcpServers": {
-    "studio": {
+    "vstudio": {
       "command": "docker",
       "args": [
         "run",
         "-i",
         "--rm",
         "-v",
-        "video-studio-data:/studio",
+        "vstudio-data:/studio",
         "-e",
         "STUDIO_HOME=/studio",
         "ghcr.io/marcjazz/vstudio:latest"

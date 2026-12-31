@@ -1,11 +1,11 @@
 ---
-name: video-studio
-description: Use when creating, scripting, narrating, auditing, syncing, previewing, rendering, or publishing videos through the video-studio-mcp server — for Authkestra, Authkestra Vault (akv), or non-coding channels (KDP books, essays, education).
+name: vstudio
+description: Use when creating, scripting, narrating, auditing, syncing, previewing, rendering, or publishing videos through the vstudio MCP server — for Authkestra, Authkestra Vault (akv), or non-coding channels (KDP books, essays, education).
 ---
 
-# Video Studio (Zero-Python MCP Workflow)
+# vstudio (Zero-Python MCP Workflow)
 
-Drive every step through `video-studio-mcp` tools rather than asking the user to run Python scripts or edit JSON files manually.
+Drive every step through `vstudio` tools rather than asking the user to run Python scripts or edit JSON files manually.
 
 ## End-to-End Flow
 

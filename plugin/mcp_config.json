@@ -1,11 +1,11 @@
 {
   "mcpServers": {
-    "studio": {
+    "vstudio": {
       "command": "uvx",
       "args": [
         "--from",
         "git+https://github.com/marcjazz/vstudio",
-        "video-studio-mcp"
+        "vstudio"
       ]
     }
   }
