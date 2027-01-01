@@ -11,6 +11,23 @@
   },
   "packages": [
     {
+      "registryType": "pypi",
+      "identifier": "vstudio",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STUDIO_HOME",
+          "description": "Directory storing registered voices, custom presets, default projects, jobs, and secrets.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
       "registryType": "oci",
       "identifier": "ghcr.io/marcjazz/vstudio:0.2.0",
       "transport": {

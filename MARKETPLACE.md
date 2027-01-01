@@ -1,19 +1,26 @@
 # Publishing & Marketplace Checklist
 
-Release checklist for shipping `vstudio` across GitHub, GHCR, PyPI, Antigravity Agent Marketplace, the Official MCP Registry, Claude Code Marketplace, and `skills.sh`.
+Release checklist for shipping `vstudio` across GitHub, TestPyPI, PyPI, GHCR, Antigravity Agent Marketplace, the Official MCP Registry, Claude Code Marketplace, and `skills.sh`.
 
-## 1. Automated tag release (GHCR + Official MCP Registry)
+## 1. Automated release (`release-please`)
 
-Pushing a `v*` tag triggers three jobs in `.github/workflows/ci.yml`:
+`release-plz` is Rust-only, so `vstudio` uses `release-please` (`.github/workflows/release.yml`), which gives the same release-PR workflow for Python:
 
-1. `test`: compiles Python, validates all JSON manifests, builds and tests the wheel presets, and runs the stdio and Streamable HTTP tests.
-2. `docker`: builds and pushes `ghcr.io/marcjazz/vstudio:<version>`, `:<major>.<minor>`, and `:latest` with the `io.modelcontextprotocol.server.name=io.github.marcjazz/vstudio` OCI label.
-3. `publish-mcp`: syncs `server.json` to the tag version, validates it, logs into the Official MCP Registry via GitHub Actions OIDC (`github-oidc`), and publishes `io.github.marcjazz/vstudio`.
+1. Merge Conventional Commits (`feat:`, `fix:`, `refactor:`) into `main`.
+2. `release-please` opens or updates a `chore(main): release X.Y.Z` pull request that bumps `pyproject.toml`, `src/vstudio/__init__.py`, `server.json`, `plugin/plugin.json`, `.claude-plugin/plugin.json`, and `CHANGELOG.md`.
+3. Merging that pull request creates the `vX.Y.Z` tag and GitHub release, then runs the publish jobs in the same workflow:
+   - `build`: builds the sdist and wheel with `uv build`.
+   - `testpypi`: publishes to TestPyPI via Trusted Publishing (`testpypi` environment).
+   - `pypi`: publishes to PyPI via Trusted Publishing (`pypi` environment).
+   - `docker`: builds and pushes `ghcr.io/marcjazz/vstudio:<version>`, `:<major>.<minor>`, and `:latest` with `io.modelcontextprotocol.server.name=io.github.marcjazz/vstudio`.
+   - `publish-mcp`: syncs `server.json`, validates it, logs into the Official MCP Registry via GitHub Actions OIDC (`github-oidc`), and publishes `io.github.marcjazz/vstudio`.
 
-```bash
-git tag v0.2.0
-git push origin v0.2.0
-```
+### One-time Trusted Publishing setup
+
+Before merging the first release PR, register pending publishers on both PyPI instances matching `.github/workflows/release.yml`:
+
+- **PyPI (`https://pypi.org/manage/account/publishing/`):** owner `marcjazz`, repository `vstudio`, workflow `release.yml`, environment `pypi`.
+- **TestPyPI (`https://test.pypi.org/manage/account/publishing/`):** owner `marcjazz`, repository `vstudio`, workflow `release.yml`, environment `testpypi`.
 
 ## 2. Manual Docker build and push
 
@@ -25,24 +32,9 @@ docker push ghcr.io/marcjazz/vstudio:0.2.0
 docker push ghcr.io/marcjazz/vstudio:latest
 ```
 
-## 3. Optional: Publish Python package to PyPI
+## 3. PyPI and `server.json`
 
-`server.json` currently publishes the verified public GHCR OCI image (`ghcr.io/marcjazz/vstudio`). `README.md` already includes the `mcp-name: io.github.marcjazz/vstudio` verification marker, so once you publish `vstudio` to PyPI you can add the `pypi` package entry back to `server.json`:
-
-```bash
-uv build
-uv publish
-```
-
-```json
-{
-  "registryType": "pypi",
-  "identifier": "vstudio",
-  "version": "0.2.0",
-  "runtimeHint": "uvx",
-  "transport": { "type": "stdio" }
-}
-```
+`server.json` lists both the `pypi` package (`vstudio`) and the `oci` image (`ghcr.io/marcjazz/vstudio`). `README.md` includes the `mcp-name: io.github.marcjazz/vstudio` verification marker required by the Official MCP Registry.
 
 ## 4. Antigravity Agent Marketplace
 
