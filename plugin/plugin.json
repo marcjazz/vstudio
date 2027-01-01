@@ -1,7 +1,7 @@
 {
   "name": "vstudio",
   "displayName": "vstudio",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-Python HyperFrames video studio (vstudio): manage niche presets, onboard voices, synthesize cached narration, sync Whisper cues, run QA checks, and export publish packs via MCP.",
   "logo": "assets/logo.svg",
   "author": {

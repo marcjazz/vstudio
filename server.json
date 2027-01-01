@@ -3,7 +3,7 @@
   "name": "io.github.marcjazz/vstudio",
   "title": "vstudio",
   "description": "HyperFrames video studio MCP with voice cloning, Whisper sync, and automated QA.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "websiteUrl": "https://github.com/marcjazz/vstudio",
   "repository": {
     "url": "https://github.com/marcjazz/vstudio",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "vstudio",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
